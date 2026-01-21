@@ -31,7 +31,7 @@ app.use('/api/analytics', analyticsRoutes);
 app.get('/api/health', (_req, res) => {
   res.json({ 
     status: 'ok', 
-    message: 'Tapped API is running',
+    message: 'Drafted API is running',
     timestamp: new Date().toISOString(),
   });
 });
@@ -73,7 +73,7 @@ const startServer = async () => {
   try {
     await connectDB();
     app.listen(PORT, () => {
-      console.log(`🍺 Tapped API running on port ${PORT}`);
+      console.log(`🍺 Drafted API running on port ${PORT}`);
       console.log(`📊 Environment: ${process.env.NODE_ENV || 'development'}`);
     });
   } catch (error) {

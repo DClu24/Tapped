@@ -11,7 +11,7 @@ export default function ComponentDemo() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <PageHeader
         title="Component Library"
-        description="A showcase of all UI components in the Tapped design system"
+        description="A showcase of all UI components in the Drafted design system"
         stats={[
           { label: 'Components', value: 7 },
           { label: 'Variants', value: 20 },

@@ -1,4 +1,4 @@
-# Tapped 🍺
+# Drafted 🍺
 
 > **What's on tap, right now.**
 
@@ -6,7 +6,7 @@ A production-quality, full-stack taproom management and discovery platform for c
 
 ## 🎯 Project Overview
 
-**Tapped** is a comprehensive brewery management platform that enables breweries to:
+**Drafted** is a comprehensive brewery management platform that enables breweries to:
 - **Display current tap lists** in real-time with detailed beer information
 - **Manage beer catalog** with styles, ABV, IBU, ingredients, and tasting notes
 - **Promote events** including trivia nights, live music, and special releases
@@ -449,4 +449,4 @@ MIT License - feel free to use this project for learning or as a base for your o
 
 ---
 
-**Tapped** - Showcasing modern full-stack development practices with React, Node.js, TypeScript, and MongoDB.
+**Drafted** - Showcasing modern full-stack development practices with React, Node.js, TypeScript, and MongoDB.

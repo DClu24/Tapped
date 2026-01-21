@@ -67,21 +67,21 @@ export default function ManageTaps() {
     }
   };
 
-  if (loading) return <div className="p-8 text-center">Loading...</div>;
+  if (loading) return <div className="p-8 text-center text-text-primary">Loading...</div>;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <h1 className="text-4xl font-bold text-gray-900 mb-8">Manage Taps</h1>
+      <h1 className="text-4xl font-bold text-text-primary mb-8">Manage Taps</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {taps.map((tap) => (
-          <div key={tap._id} className="bg-white rounded-lg shadow-md p-4">
+          <div key={tap._id} className="bg-surface rounded-lg shadow-md p-4 border border-border">
             <div className="flex justify-between items-start mb-3">
-              <span className="text-2xl font-bold">Tap #{tap.tapNumber}</span>
+              <span className="text-2xl font-bold text-text-primary">Tap #{tap.tapNumber}</span>
               <select
                 value={tap.status}
                 onChange={(e) => handleUpdateStatus(tap.tapNumber, e.target.value as TapStatus)}
-                className="text-sm border border-gray-300 rounded px-2 py-1"
+                className="text-sm border border-border bg-background text-text-primary rounded px-2 py-1"
               >
                 <option value="ON">On Tap</option>
                 <option value="KICKED">Kicked</option>
@@ -91,18 +91,18 @@ export default function ManageTaps() {
 
             {tap.beer ? (
               <div className="mb-4">
-                <h3 className="font-bold text-lg mb-1">{tap.beer.name}</h3>
-                <p className="text-sm text-gray-600">{tap.beer.style}</p>
-                <p className="text-sm font-semibold">{tap.beer.abv}% ABV</p>
+                <h3 className="font-bold text-lg mb-1 text-text-primary">{tap.beer.name}</h3>
+                <p className="text-sm text-text-secondary">{tap.beer.style}</p>
+                <p className="text-sm font-semibold text-accent">{tap.beer.abv}% ABV</p>
               </div>
             ) : (
-              <div className="mb-4 text-gray-500">No beer assigned</div>
+              <div className="mb-4 text-text-muted">No beer assigned</div>
             )}
 
             {editingTap?.tapNumber === tap.tapNumber ? (
               <div className="space-y-2">
                 <select
-                  className="w-full border border-gray-300 rounded px-2 py-1 text-sm"
+                  className="w-full border border-border bg-background text-text-primary rounded px-2 py-1 text-sm"
                   onChange={(e) => {
                     if (e.target.value) {
                       handleAssignBeer(tap.tapNumber, e.target.value, TapStatus.ON);
@@ -119,7 +119,7 @@ export default function ManageTaps() {
                 </select>
                 <button
                   onClick={() => setEditingTap(null)}
-                  className="w-full text-sm text-gray-600 hover:text-gray-800"
+                  className="w-full text-sm text-text-secondary hover:text-text-primary"
                 >
                   Cancel
                 </button>
@@ -128,14 +128,14 @@ export default function ManageTaps() {
               <div className="space-y-2">
                 <button
                   onClick={() => setEditingTap(tap)}
-                  className="w-full bg-primary-600 text-white text-sm px-3 py-1 rounded hover:bg-primary-700"
+                  className="w-full bg-accent text-background text-sm px-3 py-1 rounded hover:bg-accent-hover"
                 >
                   {tap.beer ? 'Change Beer' : 'Assign Beer'}
                 </button>
                 {tap.beer && (
                   <button
                     onClick={() => handleClearTap(tap.tapNumber)}
-                    className="w-full bg-red-600 text-white text-sm px-3 py-1 rounded hover:bg-red-700"
+                    className="w-full bg-status-kicked text-text-primary text-sm px-3 py-1 rounded hover:bg-red-700"
                   >
                     Clear Tap
                   </button>

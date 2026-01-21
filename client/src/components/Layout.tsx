@@ -13,7 +13,7 @@ export default function Layout() {
             <Link to="/" className="flex items-center space-x-3 group">
               <span className="text-2xl">🍺</span>
               <span className="text-xl font-bold bg-gradient-to-r from-accent to-amber-600 bg-clip-text text-transparent">
-                Tapped
+                Drafted
               </span>
             </Link>
             
@@ -127,7 +127,7 @@ export default function Layout() {
               <div className="flex items-center justify-center gap-3 mb-3">
                 <span className="text-3xl">🍺</span>
                 <p className="text-xl font-bold bg-gradient-to-r from-accent to-amber-600 bg-clip-text text-transparent">
-                  Tapped
+                  Drafted
                 </p>
               </div>
               <p className="text-text-secondary text-sm mb-1">What's on tap, right now.</p>
