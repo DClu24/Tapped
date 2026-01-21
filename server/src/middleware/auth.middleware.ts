@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
+import { JwtPayload } from '../types/index.js';
 
 export interface AuthRequest extends Request {
   admin?: {
@@ -9,6 +10,10 @@ export interface AuthRequest extends Request {
   };
 }
 
+/**
+ * Middleware to authenticate JWT tokens
+ * Extracts and verifies the Bearer token from Authorization header
+ */
 export const authenticateToken = (req: AuthRequest, res: Response, next: NextFunction): void => {
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.split(' ')[1]; // Bearer TOKEN
@@ -24,7 +29,7 @@ export const authenticateToken = (req: AuthRequest, res: Response, next: NextFun
       throw new Error('JWT_SECRET not defined');
     }
 
-    const decoded = jwt.verify(token, secret) as any;
+    const decoded = jwt.verify(token, secret) as JwtPayload;
     req.admin = {
       id: decoded.id,
       username: decoded.username,

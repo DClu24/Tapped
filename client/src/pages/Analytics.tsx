@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { analyticsAPI } from '../api';
+import { logError } from '../utils/errorHandling';
 import type { Analytics, BeerViewStats, StyleStats } from '../types';
 
 export default function AnalyticsPage() {
@@ -7,6 +8,7 @@ export default function AnalyticsPage() {
   const [mostViewed, setMostViewed] = useState<BeerViewStats[]>([]);
   const [stylePopularity, setStylePopularity] = useState<StyleStats[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchAnalytics = async () => {
@@ -20,8 +22,9 @@ export default function AnalyticsPage() {
         setStats(statsRes.data);
         setMostViewed(viewedRes.data);
         setStylePopularity(styleRes.data);
-      } catch (error) {
-        console.error('Failed to fetch analytics:', error);
+      } catch (err) {
+        setError('Failed to load analytics');
+        logError('Analytics.fetchAnalytics', err);
       } finally {
         setLoading(false);
       }
@@ -31,6 +34,7 @@ export default function AnalyticsPage() {
   }, []);
 
   if (loading) return <div className="p-8 text-center">Loading analytics...</div>;
+  if (error) return <div className="p-8 text-center text-red-600">{error}</div>;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

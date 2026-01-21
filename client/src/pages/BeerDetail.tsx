@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { beerAPI } from '../api';
+import { logError, getErrorMessage } from '../utils/errorHandling';
 import type { Beer } from '../types';
 
 export default function BeerDetail() {
@@ -17,8 +18,9 @@ export default function BeerDetail() {
         const response = await beerAPI.getById(id);
         setBeer(response.data);
       } catch (err) {
-        setError('Failed to load beer details');
-        console.error(err);
+        const errorMessage = getErrorMessage(err);
+        setError(errorMessage);
+        logError('BeerDetail.fetchBeer', err);
       } finally {
         setLoading(false);
       }

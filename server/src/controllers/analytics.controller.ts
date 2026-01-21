@@ -1,8 +1,11 @@
 import { Response } from 'express';
 import { Beer } from '../models/Beer.js';
 import { AuthRequest } from '../middleware/auth.middleware.js';
+import { sendError } from '../utils/errors.js';
 
-// Get most viewed beers
+/**
+ * Get most viewed beers for analytics dashboard
+ */
 export const getMostViewedBeers = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const limit = parseInt(req.query.limit as string) || 10;
@@ -14,12 +17,13 @@ export const getMostViewedBeers = async (req: AuthRequest, res: Response): Promi
 
     res.json(beers);
   } catch (error) {
-    console.error('Error fetching most viewed beers:', error);
-    res.status(500).json({ message: 'Failed to fetch analytics' });
+    sendError(res, error, 'Failed to fetch most viewed beers');
   }
 };
 
-// Get style popularity
+/**
+ * Get beer style popularity statistics
+ */
 export const getStylePopularity = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const styleStats = await Beer.aggregate([
@@ -38,12 +42,13 @@ export const getStylePopularity = async (req: AuthRequest, res: Response): Promi
 
     res.json(styleStats);
   } catch (error) {
-    console.error('Error fetching style popularity:', error);
-    res.status(500).json({ message: 'Failed to fetch analytics' });
+    sendError(res, error, 'Failed to fetch style popularity');
   }
 };
 
-// Get overall statistics
+/**
+ * Get overall brewery statistics
+ */
 export const getOverallStats = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const totalBeers = await Beer.countDocuments();
@@ -64,7 +69,6 @@ export const getOverallStats = async (req: AuthRequest, res: Response): Promise<
       seasonalBeers: seasonalCount,
     });
   } catch (error) {
-    console.error('Error fetching overall stats:', error);
-    res.status(500).json({ message: 'Failed to fetch analytics' });
+    sendError(res, error, 'Failed to fetch overall statistics');
   }
 };

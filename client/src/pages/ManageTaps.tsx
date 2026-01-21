@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { tapAPI, beerAPI } from '../api';
+import { showError, logError } from '../utils/errorHandling';
 import type { Tap, Beer } from '../types';
 import { TapStatus } from '../types';
 
@@ -22,7 +23,8 @@ export default function ManageTaps() {
       setTaps(tapsRes.data);
       setBeers(beersRes.data);
     } catch (error) {
-      console.error('Failed to fetch data:', error);
+      logError('ManageTaps.fetchData', error);
+      showError(error, 'Failed to fetch data');
     } finally {
       setLoading(false);
     }
@@ -38,8 +40,8 @@ export default function ManageTaps() {
       await fetchData();
       setEditingTap(null);
     } catch (error) {
-      console.error('Failed to assign beer:', error);
-      alert('Failed to assign beer');
+      logError('ManageTaps.handleAssignBeer', error);
+      showError(error, 'Failed to assign beer');
     }
   };
 
@@ -48,8 +50,8 @@ export default function ManageTaps() {
       await tapAPI.update(tapNumber, { status });
       await fetchData();
     } catch (error) {
-      console.error('Failed to update status:', error);
-      alert('Failed to update status');
+      logError('ManageTaps.handleUpdateStatus', error);
+      showError(error, 'Failed to update status');
     }
   };
 
@@ -60,8 +62,8 @@ export default function ManageTaps() {
       await tapAPI.clear(tapNumber);
       await fetchData();
     } catch (error) {
-      console.error('Failed to clear tap:', error);
-      alert('Failed to clear tap');
+      logError('ManageTaps.handleClearTap', error);
+      showError(error, 'Failed to clear tap');
     }
   };
 

@@ -1,41 +1,45 @@
 import { Response } from 'express';
 import { Beer } from '../models/Beer.js';
 import { AuthRequest } from '../middleware/auth.middleware.js';
+import { sendError, AppError } from '../utils/errors.js';
 
-// Get all beers
+/**
+ * Get all beers sorted by name
+ */
 export const getAllBeers = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const beers = await Beer.find().sort({ name: 1 });
     res.json(beers);
   } catch (error) {
-    console.error('Error fetching beers:', error);
-    res.status(500).json({ message: 'Failed to fetch beers' });
+    sendError(res, error, 'Failed to fetch beers');
   }
 };
 
-// Get single beer by ID
+/**
+ * Get single beer by ID and increment view count
+ */
 export const getBeerById = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const beer = await Beer.findById(id);
 
     if (!beer) {
-      res.status(404).json({ message: 'Beer not found' });
-      return;
+      throw new AppError('Beer not found', 404);
     }
 
-    // Increment view count
+    // Increment view count for analytics
     beer.viewCount += 1;
     await beer.save();
 
     res.json(beer);
   } catch (error) {
-    console.error('Error fetching beer:', error);
-    res.status(500).json({ message: 'Failed to fetch beer' });
+    sendError(res, error, 'Failed to fetch beer', error instanceof AppError ? error.statusCode : 500);
   }
 };
 
-// Create new beer (admin only)
+/**
+ * Create new beer (admin only)
+ */
 export const createBeer = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const beerData = req.body;
@@ -44,45 +48,47 @@ export const createBeer = async (req: AuthRequest, res: Response): Promise<void>
 
     res.status(201).json(beer);
   } catch (error) {
-    console.error('Error creating beer:', error);
-    res.status(500).json({ message: 'Failed to create beer' });
+    sendError(res, error, 'Failed to create beer');
   }
 };
 
-// Update beer (admin only)
+/**
+ * Update beer (admin only)
+ */
 export const updateBeer = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const updates = req.body;
 
-    const beer = await Beer.findByIdAndUpdate(id, updates, { new: true, runValidators: true });
+    const beer = await Beer.findByIdAndUpdate(id, updates, { 
+      new: true, 
+      runValidators: true 
+    });
 
     if (!beer) {
-      res.status(404).json({ message: 'Beer not found' });
-      return;
+      throw new AppError('Beer not found', 404);
     }
 
     res.json(beer);
   } catch (error) {
-    console.error('Error updating beer:', error);
-    res.status(500).json({ message: 'Failed to update beer' });
+    sendError(res, error, 'Failed to update beer', error instanceof AppError ? error.statusCode : 500);
   }
 };
 
-// Delete beer (admin only)
+/**
+ * Delete beer (admin only)
+ */
 export const deleteBeer = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const beer = await Beer.findByIdAndDelete(id);
 
     if (!beer) {
-      res.status(404).json({ message: 'Beer not found' });
-      return;
+      throw new AppError('Beer not found', 404);
     }
 
     res.json({ message: 'Beer deleted successfully' });
   } catch (error) {
-    console.error('Error deleting beer:', error);
-    res.status(500).json({ message: 'Failed to delete beer' });
+    sendError(res, error, 'Failed to delete beer', error instanceof AppError ? error.statusCode : 500);
   }
 };

@@ -6,6 +6,7 @@ import { Input } from '../components/ui/Input';
 import { Chip } from '../components/ui/Chip';
 import { SkeletonTapCard } from '../components/ui/Skeleton';
 import { EmptyState } from '../components/ui/EmptyState';
+import { logError, getErrorMessage } from '../utils/errorHandling';
 import type { Tap } from '../types';
 import { TapStatus } from '../types';
 
@@ -22,8 +23,9 @@ export default function TapList() {
         const response = await tapAPI.getAll();
         setTaps(response.data);
       } catch (err) {
-        setError('Failed to load tap list');
-        console.error(err);
+        const errorMessage = getErrorMessage(err);
+        setError(errorMessage);
+        logError('TapList.fetchTaps', err);
       } finally {
         setLoading(false);
       }

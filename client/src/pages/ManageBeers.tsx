@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { beerAPI } from '../api';
 import type { Beer } from '../types';
+import { showError, logError } from '../utils/errorHandling';
 
 export default function ManageBeers() {
   const [beers, setBeers] = useState<Beer[]>([]);
@@ -29,7 +30,8 @@ export default function ManageBeers() {
       const response = await beerAPI.getAll();
       setBeers(response.data);
     } catch (error) {
-      console.error('Failed to fetch beers:', error);
+      logError('ManageBeers.fetchBeers', error);
+      showError(error, 'Failed to fetch beers');
     } finally {
       setLoading(false);
     }
@@ -54,8 +56,8 @@ export default function ManageBeers() {
       await fetchBeers();
       resetForm();
     } catch (error) {
-      console.error('Failed to save beer:', error);
-      alert('Failed to save beer');
+      logError('ManageBeers.handleSubmit', error);
+      showError(error, 'Failed to save beer');
     }
   };
 
@@ -82,8 +84,8 @@ export default function ManageBeers() {
       await beerAPI.delete(id);
       await fetchBeers();
     } catch (error) {
-      console.error('Failed to delete beer:', error);
-      alert('Failed to delete beer');
+      logError('ManageBeers.handleDelete', error);
+      showError(error, 'Failed to delete beer');
     }
   };
 

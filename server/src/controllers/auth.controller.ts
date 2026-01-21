@@ -2,45 +2,46 @@ import { Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { Admin } from '../models/Admin.js';
 import { AuthRequest } from '../middleware/auth.middleware.js';
+import { sendError, AppError } from '../utils/errors.js';
+import { JwtPayload } from '../types/index.js';
 
+/**
+ * Admin login endpoint
+ * Validates credentials and returns JWT token
+ */
 export const login = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const { username, password } = req.body;
 
     if (!username || !password) {
-      res.status(400).json({ message: 'Username and password are required' });
-      return;
+      throw new AppError('Username and password are required', 400);
     }
 
-    // Find admin
+    // Find admin user
     const admin = await Admin.findOne({ username: username.toLowerCase() });
     if (!admin) {
-      res.status(401).json({ message: 'Invalid credentials' });
-      return;
+      throw new AppError('Invalid credentials', 401);
     }
 
-    // Check password
+    // Verify password
     const isMatch = await admin.comparePassword(password);
     if (!isMatch) {
-      res.status(401).json({ message: 'Invalid credentials' });
-      return;
+      throw new AppError('Invalid credentials', 401);
     }
 
-    // Generate JWT
+    // Generate JWT token
     const secret = process.env.JWT_SECRET;
     if (!secret) {
-      throw new Error('JWT_SECRET not defined');
+      throw new Error('JWT_SECRET not defined in environment');
     }
 
-    const token = jwt.sign(
-      {
-        id: admin._id,
-        username: admin.username,
-        role: admin.role,
-      },
-      secret,
-      { expiresIn: '7d' }
-    );
+    const payload: JwtPayload = {
+      id: admin._id.toString(),
+      username: admin.username,
+      role: admin.role,
+    };
+
+    const token = jwt.sign(payload, secret, { expiresIn: '7d' });
 
     res.json({
       token,
@@ -51,23 +52,24 @@ export const login = async (req: AuthRequest, res: Response): Promise<void> => {
       },
     });
   } catch (error) {
-    console.error('Login error:', error);
-    res.status(500).json({ message: 'Login failed' });
+    sendError(res, error, 'Login failed', error instanceof AppError ? error.statusCode : 500);
   }
 };
 
+/**
+ * Verify JWT token validity
+ * Returns current admin user info if token is valid
+ */
 export const verifyToken = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     if (!req.admin) {
-      res.status(401).json({ message: 'Not authenticated' });
-      return;
+      throw new AppError('Not authenticated', 401);
     }
 
     res.json({
       admin: req.admin,
     });
   } catch (error) {
-    console.error('Token verification error:', error);
-    res.status(500).json({ message: 'Verification failed' });
+    sendError(res, error, 'Token verification failed', error instanceof AppError ? error.statusCode : 500);
   }
 };

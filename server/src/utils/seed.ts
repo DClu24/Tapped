@@ -207,15 +207,14 @@ async function seedDatabase() {
     console.log('🚰 Seeding taps...');
     const tapsData = [];
     for (let i = 1; i <= 20; i++) {
-      const tapData: any = {
+      const tapData = {
         tapNumber: i,
         status: i <= 8 ? TapStatus.ON : i <= 10 ? TapStatus.COMING_SOON : TapStatus.KICKED,
+        ...(i <= 8 && {
+          beer: beers[i - 1]._id,
+          installedAt: new Date(Date.now() - Math.random() * 14 * 24 * 60 * 60 * 1000),
+        }),
       };
-
-      if (i <= 8) {
-        tapData.beer = beers[i - 1]._id;
-        tapData.installedAt = new Date(Date.now() - Math.random() * 14 * 24 * 60 * 60 * 1000);
-      }
 
       tapsData.push(tapData);
     }

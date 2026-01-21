@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { eventAPI } from '../api';
+import { showError, logError } from '../utils/errorHandling';
 import type { Event } from '../types';
 import { EventType } from '../types';
 
@@ -28,7 +29,8 @@ export default function ManageEvents() {
       const response = await eventAPI.getAll(false);
       setEvents(response.data);
     } catch (error) {
-      console.error('Failed to fetch events:', error);
+      logError('ManageEvents.fetchEvents', error);
+      showError(error, 'Failed to fetch events');
     } finally {
       setLoading(false);
     }
@@ -47,8 +49,8 @@ export default function ManageEvents() {
       await fetchEvents();
       resetForm();
     } catch (error) {
-      console.error('Failed to save event:', error);
-      alert('Failed to save event');
+      logError('ManageEvents.handleSubmit', error);
+      showError(error, 'Failed to save event');
     }
   };
 
@@ -73,8 +75,8 @@ export default function ManageEvents() {
       await eventAPI.delete(id);
       await fetchEvents();
     } catch (error) {
-      console.error('Failed to delete event:', error);
-      alert('Failed to delete event');
+      logError('ManageEvents.handleDelete', error);
+      showError(error, 'Failed to delete event');
     }
   };
 

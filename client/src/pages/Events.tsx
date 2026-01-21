@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { eventAPI } from '../api';
 import EventCard from '../components/EventCard';
+import { logError, getErrorMessage } from '../utils/errorHandling';
 import type { Event } from '../types';
 
 export default function Events() {
@@ -15,8 +16,9 @@ export default function Events() {
         const response = await eventAPI.getAll(showUpcoming);
         setEvents(response.data);
       } catch (err) {
-        setError('Failed to load events');
-        console.error(err);
+        const errorMessage = getErrorMessage(err);
+        setError(errorMessage);
+        logError('Events.fetchEvents', err);
       } finally {
         setLoading(false);
       }
